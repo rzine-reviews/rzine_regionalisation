@@ -1,0 +1,154 @@
+\definecolor{rzine-blue}{HTML}{0C3762}
+\definecolor{title-blue}{HTML}{C4D6EE}
+\definecolor{rzine-link}{HTML}{8192A3}
+
+\newsavebox{\rzinebox}
+\newsavebox{\rzinelogobox}
+\newlength{\rzineband}
+\newlength{\rzinelogo}
+% texte : largeur de la page moins la place maximale du logo
+\sbox{\rzinebox}{%
+  \begin{minipage}{\dimexpr\paperwidth-6cm\relax}
+    \sffamily\raggedright\color{title-blue}
+       {\fontsize{20}{25}\selectfont\fontseries{sb}\selectfont $title$\par}
+$if(subtitle)$
+    \vspace{6pt}
+        {\fontsize{12}{16}\selectfont $subtitle$\par}
+$endif$
+    \vspace{18pt}
+    {\fontsize{11}{16}\selectfont\color{rzine-link}%
+     \raisebox{-1pt}{\includegraphics[height=11pt]{cc-by}}\ ISSN 2743-8791 - Rzine.fr - Revue de méthodes pour les SHS\par}
+$if(description)$
+    \vspace{8pt}
+    {\fontsize{12}{17}\selectfont $description$\par}
+$endif$
+  \end{minipage}}
+
+\setlength{\rzinelogo}{\dimexpr\ht\rzinebox+\dp\rzinebox\relax}
+\ifdim\rzinelogo<3.5cm \setlength{\rzinelogo}{3.5cm}\fi
+\ifdim\rzinelogo>4.5cm \setlength{\rzinelogo}{4.5cm}\fi
+\sbox{\rzinelogobox}{\includegraphics[width=4.5cm,height=\rzinelogo,keepaspectratio]{logo}}
+% bandeau : le plus haut des deux, plus les marges
+\setlength{\rzineband}{\dimexpr\ht\rzinebox+\dp\rzinebox\relax}
+\ifdim\rzineband<\rzinelogo \setlength{\rzineband}{\rzinelogo}\fi
+\addtolength{\rzineband}{1.6cm}
+
+\begin{tikzpicture}[remember picture,overlay]
+\fill[rzine-blue] (current page.north west) rectangle
+  ([yshift=-\rzineband]current page.north east);
+\node[anchor=west, inner sep=0pt, xshift=.8cm, yshift=-.5\rzineband]
+  (rzlogo) at (current page.north west) {\usebox{\rzinelogobox}};
+\node[anchor=west, inner sep=0pt, xshift=.6cm]
+  at (rzlogo.east) {\usebox{\rzinebox}};
+\end{tikzpicture}
+
+\vspace*{\dimexpr\rzineband-2.2cm\relax}
+
+\definecolor{rzine-heading}{HTML}{4178BC}
+
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=rzine-heading,
+  urlcolor=rzine-heading,
+  citecolor=rzine-heading,
+  filecolor=rzine-heading
+}
+
+\makeatletter
+
+% Niveau 1 : section (#)
+\renewcommand{\section}{%
+  \@startsection{section}{1}{\z@}%
+  {-1.8ex \@plus -.4ex \@minus -.2ex}%
+  {.8ex \@plus .2ex}%
+  {\normalfont\sffamily\bfseries
+   \color{rzine-heading}\fontsize{16}{19}\selectfont}%
+}
+
+% Niveau 2 : subsection (##)
+\renewcommand{\subsection}{%
+  \@startsection{subsection}{2}{\z@}%
+  {-1.5ex \@plus -.4ex \@minus -.2ex}%
+  {.6ex \@plus .2ex}%
+  {\normalfont\sffamily\bfseries
+   \color{rzine-heading}\fontsize{14}{17}\selectfont}%
+}
+
+% Niveau 3 : subsubsection (###)
+\renewcommand{\subsubsection}{%
+  \@startsection{subsubsection}{3}{\z@}%
+  {-1.2ex \@plus -.3ex \@minus -.2ex}%
+  {.5ex \@plus .2ex}%
+  {\normalfont\sffamily\bfseries
+   \color{rzine-heading}\fontsize{12.5}{15}\selectfont}%
+}
+
+% Niveau 4 : paragraph (####)
+\renewcommand{\paragraph}{%
+  \@startsection{paragraph}{4}{\z@}%
+  {-1.0ex \@plus -.3ex \@minus -.2ex}%
+  {.4ex \@plus .2ex}%
+  {\normalfont\sffamily\bfseries
+   \color{rzine-heading}\fontsize{11.5}{14}\selectfont}%
+}
+
+% Niveau 5 : subparagraph (#####)
+\renewcommand{\subparagraph}{%
+  \@startsection{subparagraph}{5}{\parindent}%
+  {-.8ex \@plus -.2ex \@minus -.2ex}%
+  {.3ex \@plus .2ex}%
+  {\normalfont\sffamily\bfseries
+   \color{rzine-heading}\fontsize{10.5}{13}\selectfont}%
+}
+
+\makeatother
+
+
+\providecommand{\metahead}[1]{{\fontsize{9}{13}\selectfont\color{black!65}\MakeUppercase{#1}\par}}
+\providecommand{\metacol}[1]{\begin{minipage}[t]{.48\textwidth}\raggedright #1\end{minipage}}
+
+{\sffamily\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+$if(by-affiliation)$
+\metacol{\metahead{$labels.authors$}}\hfill\metacol{\metahead{$labels.affiliations$}}\par
+$else$
+\metahead{$labels.authors$}
+$endif$
+$for(by-author)$
+\smallskip
+\metacol{$if(by-author.url)$\href{$by-author.url$}{\color{rzine-heading}$by-author.name.literal$}$else$$by-author.name.literal$$endif$$if(by-author.orcid)$~\orcidlink{$by-author.orcid$}$endif$$if(by-author.attributes.corresponding)$$if(by-author.email)$\par{\footnotesize Auteur·rice correspondant·e : \href{mailto:$by-author.email$}{$by-author.email$}}$endif$$endif$}\hfill
+\metacol{$for(by-author.affiliations)$$if(it.url)$\href{$it.url$}{\color{rzine-heading}$it.name$}$else$$it.name$$endif$$sep$\par $endfor$}\par
+$endfor$
+\medskip
+\metacol{$if(date)$\metahead{$labels.published$}$date$$endif$}\hfill
+\metacol{$if(date-modified)$\metahead{$labels.modified$}$date-modified$$endif$}\par
+$if(doi)$
+\bigskip
+\metahead{$labels.doi$}
+\href{https://doi.org/$doi$}{\color{rzine-heading}$doi$}\par
+$endif$
+$if(keywords)$
+\bigskip
+{\bfseries $labels.keywords$\par}\smallskip
+$for(keywords)$$it$$sep$, $endfor$\par
+$endif$
+$if(abstract)$
+\bigskip
+{\bfseries $labels.abstract$\par}\smallskip
+$abstract$\par
+$endif$
+\bigskip
+}
+
+
+
+$if(draft)$
+% \linenumbers
+\DraftwatermarkOptions{stamp=true, colorspec=0.9, text={\rmfamily submitted}}
+$else$
+\DraftwatermarkOptions{stamp=false}
+$endif$
+
+
+
+

@@ -1,3 +1,10 @@
+---
+format:
+  rzine-html: default
+  rzine-pdf: default
+---
+
+
 ```{r setup}
 #| echo: false
 #| eval: true
@@ -54,7 +61,7 @@ Il s'agit donc d'une méthode de classification ascendante hiérarchique compara
 
 ## Un exemple pédagogique en géographie quantitative...  {.unnumbered}
 
-L'objectif du présent article est de discuter l'intérêt de cette procédure pour l'analyse géographique de tableaux de contingence dont les lignes sont des lieux et les colonnes des attributs dont la somme en ligne a un sens. Nous avons retenu comme exemple d'application l'exploration de la distribution spatiale des votes aux élections européennes de 2024 en France métropolitaine (hors Corse). Nous  examinons les résultats des 38 listes de candidats à trois niveaux d'agrégation : les 12 régions, les 94 départements et les 535 circonscriptions législatives (cf. [partie suivante](#données-utilisées)). 
+L'objectif du présent article est de discuter l'intérêt de cette procédure pour l'analyse géographique de tableaux de contingence dont les lignes sont des lieux et les colonnes des attributs dont la somme en ligne a un sens. Nous avons retenu comme exemple d'application l'exploration de la distribution spatiale des votes aux élections européennes de 2024 en France métropolitaine (hors Corse). Nous  examinons les résultats des 38 listes de candidats à trois niveaux d'agrégation : les 12 régions, les 94 départements et les 535 circonscriptions législatives (voir [partie suivante](#les-données-utilisées)). 
 
 Pour éviter une répétition, chaque niveau d'analyse sera dédié à un aspect différent du problème général de comparaison des approches de régionalisation et de classification et d'analyse de leurs apports à la géographie électorale.
 
@@ -159,7 +166,7 @@ library(adespatial)
 
 ### Les données utilisées  {.unnumbered}
 
-Pour faciliter la démonstration, les données brutes utilisées (résultats des élections européennes de 2024, fonds de carte et tables de correspondance) ont été simplifiées (cf. [Annexes](#préparation-des-données)). La mise en pratique présentée est réalisée à partir des données suivantes :
+Pour faciliter la démonstration, les données brutes utilisées (résultats des élections européennes de 2024, fonds de carte et tables de correspondance) ont été simplifiées (voir [Annexes](#préparation-des-données)). La mise en pratique présentée est réalisée à partir des données suivantes :
 
 #### A. Résultats des élections européennes de 2024 {.unnumbered}
 
@@ -196,7 +203,7 @@ datatable(
 kableExtra::kable_styling(knitr::kable(don_reg[1:10,1:8], row.names = F))
 ```
 
-::: {.callout-note collapse="false"}
+::: {.callout-note}
 La variable `vot5` contient le nombre de votes pour la liste Bardella et `vot3` le nombre de votes pour la liste Maréchal. La variable `exp` exprime le nombre de votes exprimés (nuls et blancs exclus).
 :::
 
@@ -232,7 +239,7 @@ datatable(
 kableExtra::kable_styling(knitr::kable(don_dep[1:10,1:8], row.names = F))
 ```
 
-::: {.callout-note collapse="false"}
+::: {.callout-note}
 La variable `vot5` contient le nombre de votes pour la liste Bardella et `vot3` le nombre de votes pour la liste Maréchal. La variable `exp` exprime le nombre de votes exprimés (nuls et blancs exclus).
 :::
 
@@ -268,7 +275,7 @@ datatable(
 kableExtra::kable_styling(knitr::kable(don_cir[1:10,1:12], row.names = F))
 ```
 
-::: {.callout-note collapse="false"}
+::: {.callout-note}
 La variable `vot5` contient le nombre de votes pour la liste Bardella et `vot3` le nombre de votes pour la liste Maréchal. La variable `exp` exprime le nombre de votes exprimés (nuls et blancs exclus).
 :::
 
@@ -305,7 +312,7 @@ kableExtra::kable_styling(knitr::kable(listes[1:10,c(3:7,2)], row.names = F))
 ```
 
 
-::: {.callout-note collapse="false"}
+::: {.callout-note}
 Les électeurs français ont eu le choix entre **38 listes** lors de ces élections européennes.
 :::
 
@@ -422,7 +429,7 @@ print(round(tab,1))
 
 ```
 
-::: {.callout-note collapse="true"}
+::: {.callout-note}
 ## Commentaire
 La liste Bardella obtient une moyenne (non pondérée) de 32.9% dans les 12 régions avec des scores allant de 18.8% en Île-de-France à 42.7% dans les Hauts-de-France. La liste Maréchal affiche quant à elle des scores de 4.2% en Bretagne à 7.7% en PACA avec une moyenne de 5.3%.
 
@@ -491,7 +498,7 @@ mf_distr(don$Bardella, nbins = 4, bw = sd(don$Bardella))
 mf_distr(don$Marechal, nbins = 4, bw = sd(don$Marechal))
 ```
 
-::: {.callout-note collapse="true"}
+::: {.callout-note}
 ## Commentaire
 La distribution des votes Bardella est légèrement dissymétrique à droite avec une valeur exceptionnellement faible correspondant à l'Île-de-France. La distribution de Maréchal est au contraire dissymétrique à gauche avec une valeur exceptionnellement forte correspondant à la région PACA. La comparaison des deux distributions spatiales ne semble pas révéler à première vue de corrélation positive ou négative, ce qui est confirmé par les coefficients de Pearson ($r=0.20, p =0.53$) ou de Spearman ($\rho =+0.03, p=0.94$).
 :::
@@ -528,7 +535,7 @@ text(x = don$Bardella,
 grid()
 ```
 
-::: {.callout-note collapse="true"}
+::: {.callout-note}
 ## Commentaire
 Sur la figure ci-dessus, on a pris soin de construire deux axes orthonormés où une différence d'un point de pourcentage correspond à la même distance horizontalement et verticalement. Il est donc logique que la figure soit beaucoup plus étendue dans le sens horizontal que dans le sens vertical puisque le vote «&nbsp;Bardella&nbsp;» crée plus de différences entre les régions en valeur absolue que le vote «&nbsp;Maréchal&nbsp;».
 :::
@@ -563,7 +570,7 @@ data.frame(DS_eucl)  |> gt(rownames_to_stub = T) |>
 ```
 
 
-::: {.callout-note collapse="true"}
+::: {.callout-note}
 ## Commentaire
 La plus forte dissimilarité est observée entre la région Île-de-France (IDF) et la région Hauts-de-France (HDFR) et la plus faible entre les régions Centre-Val de Loire (CVDL) et Normandie (NORM).
 
@@ -630,7 +637,7 @@ data.frame(DS_eucl_std) |> gt(rownames_to_stub = T) |>
   fmt_number(decimals = 1)
 ```
 
-::: {.callout-note collapse="true"}
+::: {.callout-note}
 ## Commentaire
 Par rapport à la représentation dans l'espace non standardisé, il y a désormais un étirement comparable du nuage de points dans les deux directions de l'espace standardisé. Ce résultat est logique puisque les écarts-types sont désormais égaux pour les deux candidats ce qui signifie que les différences liées au vote «&nbsp;Maréchal&nbsp;» vont jouer le même rôle que celles liées au vote «&nbsp;Bardella&nbsp;». Les deux unités spatiales les plus différentes ne sont plus l'Île-de-France (IDF) et les Hauts-de-France (HDFR) mais la Bretagne (BRET) et la région Provence-Alpes-Côte d'Azur (PACA), ce que l'on peut facilement vérifier en calculant la distance euclidienne sur variables standardisées.
 :::
@@ -691,7 +698,7 @@ data.frame(DS_Man_rnk) |> gt(rownames_to_stub = T) |>
   fmt_number(decimals = 0)
 ```
 
-::: {.callout-note collapse="true"}
+::: {.callout-note}
 ## Commentaire
 On trouve désormais une distance maximale de 20 qui place à égalité la paire IDF-HDFR (plus forte distance euclidienne brute) et la paire BRET-PACA (plus forte distance euclidienne standardisée). Cette troisième solution offre donc ici une sorte de compromis entre les deux précédentes, même si elle est en réalité plus proche de la méthode standardisée que de la méthode brute.
 :::
@@ -708,15 +715,22 @@ Les méthodes de classification et de régionalisation ascendante hiérarchiques
 
 Une bonne classification (ou une bonne régionalisation) devra comporter à la fois le moins de classes (ou régions) possibles pour offrir un bon résumé, mais également un nombre suffisant pour éviter de constituer des ensembles trop hétérogènes. On utilise souvent la part de variance expliquée par la partition pour mesurer cette qualité. Cependant ce choix conduit à imposer une métrique (distance euclidienne) et un algorithme (critère de *Ward*). Il est plus intéressant de prendre un critère plus général fondé sur le rapport entre les dissimilarités internes et externes des entités constituées. Si on s'en tient à la définition de classes ou régions homogènes comme des **groupes d'unités spatiales qui se ressemblent plus entre elles qu'elles ne ressemblent aux unités spatiales des autres groupes**, alors notre critère à optimiser $H$ prendra une des formes suivantes :
 
-$$H = \frac{Dissimilarité \space inter \space groupe}{Dissimilarité \space intra \space groupe}$$
+
+$$
+H = \frac{\text{Dissimilarité inter-groupe}}{\text{Dissimilarité intra-groupe}}
+$$
+
 
 ou
 
-$$H = \frac{Dissimilarité \space inter \space groupe}{Dissimilarité \space totale}$$
+
+$$H = \frac{\text{Dissimilarité inter-groupe}}{\text{Dissimilarité totale}}$$
 
 ou
 
-$$H =  1- \frac{Dissimilarité \space intra \space groupe}{Dissimilarité \space totale}$$
+
+$$H = 1 - \frac{\text{Dissimilarité intra-groupe}}{\text{Dissimilarité totale}}$$
+
 
 ### Choix de l'algorithme de regroupement
 
@@ -864,14 +878,16 @@ reg_links_contig  <- mf_get_links(x = mapdon,
 # Graphe complet
 mf_map(mapdon)
 mf_map(reg_links, col = "red3", add = TRUE)
-mf_label(mapdon, var = "regi_code", cex = 1.3, col = "blue3", halo = TRUE, bg = "white")
+mf_label(mapdon, var = "regi_code", 
+         cex = 1.3, col = "blue3", halo = TRUE, bg = "white")
 mf_layout("Graphe complet", credits = "")
 # ---
      
 # Graphe de voisinage
 mf_map(mapdon)
 mf_map(reg_links_contig , col = "red3", add = TRUE)
-mf_label(mapdon, var = "regi_code", cex = 1.3, col = "blue3", halo = TRUE, bg = "white")
+mf_label(mapdon, var = "regi_code", 
+         cex = 1.3, col = "blue3", halo = TRUE, bg = "white")
 mf_layout("Graphe de voisinage", credits = "")
 ```
 
@@ -931,14 +947,16 @@ reg_links_contig_kvoisins  <- mf_get_links(x = mapdon,
 # Triangulation de Delaunay
 mf_map(mapdon, col="lightyellow")
 mf_map(reg_links_contig_delaunay , col = "red3", add = TRUE)
-mf_label(mapdon, var = "regi_code", cex = 1.3, col = "blue3", halo = TRUE, bg = "white")
+mf_label(mapdon, var = "regi_code", 
+         cex = 1.3, col = "blue3", halo = TRUE, bg = "white")
 mf_layout("Triangulation de Delaunay", credits = "")
 # ---
 
 # k plus proches voisins
 mf_map(mapdon, col="lightyellow")
 mf_map(reg_links_contig_kvoisins , col = "red3", add = TRUE)
-mf_label(mapdon, var = "regi_code", cex = 1.3, col = "blue3", halo = TRUE, bg = "white")
+mf_label(mapdon, var = "regi_code", 
+         cex = 1.3, col = "blue3", halo = TRUE, bg = "white")
 mf_layout("Plus proches voisins (k=3)", credits = "")
 ```
 
@@ -1035,7 +1053,7 @@ mf_layout("3.b CAH-REG en 3 classes", arrow = FALSE, credits = "")
 
 ::: {.callout-note}
 ## Commentaire
-Comme dans le cas de la classification (cf. [partie 1.3.3](#comparaison-des-classifications)), on observe tout d'abord une forte variation des résultats selon le choix de la matrice de dissimilarité. On retrouve également une tendance à l'isolement des régions IDF et PACA qui forment à nouveau un singleton puisqu'elles sont fortement différentes des autres unités spatiales et de leurs voisines en particulier. L'apport spécifique de la régionalisation consiste surtout ici à mettre en valeur le voisinage des trois régions atlantiques (BRET, PDLO et NAQU) qui se regroupent du fait de leur voisinage spatial et de leur similarité politique. Une comparaison avec les arbres de classification précédents montre logiquement des regroupements plus tardifs du fait de l'impossibilité de rassembler certaines régions non voisines. **Une régionalisation aboutit nécessairement à des regroupements moins homogènes qu'une classification du fait des contraintes spatiales qui lui sont imposées.**
+Comme dans le cas de la classification (voir [partie 1.3.3](#comparaison-des-classifications)), on observe tout d'abord une forte variation des résultats selon le choix de la matrice de dissimilarité. On retrouve également une tendance à l'isolement des régions IDF et PACA qui forment à nouveau un singleton puisqu'elles sont fortement différentes des autres unités spatiales et de leurs voisines en particulier. L'apport spécifique de la régionalisation consiste surtout ici à mettre en valeur le voisinage des trois régions atlantiques (BRET, PDLO et NAQU) qui se regroupent du fait de leur voisinage spatial et de leur similarité politique. Une comparaison avec les arbres de classification précédents montre logiquement des regroupements plus tardifs du fait de l'impossibilité de rassembler certaines régions non voisines. **Une régionalisation aboutit nécessairement à des regroupements moins homogènes qu'une classification du fait des contraintes spatiales qui lui sont imposées.**
 :::
 
 ## Conclusion
@@ -1054,7 +1072,7 @@ Préalablement à ces analyses, il est important d'analyser la distribution des 
 
 ## Analyse des listes
 
-Les électeurs français ont eu le choix entre 38 listes lors des élections européennes de juin 2024 (cf. [données](#a.-résultats-des-élections-européennes-de-2024)). Mais seule une partie a connu une audience nationale et beaucoup de petites listes n'ont même pas été capables de fournir des bulletins dans tous les bureaux de votes.
+Les électeurs français ont eu le choix entre 38 listes lors des élections européennes de juin 2024 (voir [données](#a.-résultats-des-élections-européennes-de-2024)). Mais seule une partie a connu une audience nationale et beaucoup de petites listes n'ont même pas été capables de fournir des bulletins dans tous les bureaux de votes.
 
 ### Loi rang-taille ?
 
@@ -1128,7 +1146,7 @@ w <- kmeans(tab_log, centers = 2, iter.max = 1000)
 
 # Récupération de la classification 
 listes$type <- as.factor(w$cluster)
-levels(listes$type) <- c("Listes nationales", "Listes mineures")
+levels(listes$type) <- c("Listes mineures", "Listes nationales")
 
 # Représentation graphique de la classification
 ggplot(listes, aes(x = pct, y = gini, label = tete_nom, colour = type)) +
@@ -1194,7 +1212,7 @@ kable(tab_diff, digits = 1 )
 dissim <- dist.ldc(mat_vote_dep, method = "manhattan", silent = TRUE) / 2
 ```
 
-::: {.callout-note collapse="true"}
+::: {.callout-note}
 ## Commentaire
 La somme des différences de vote est égale à 94,5 points de pourcentage. En divisant par deux on obtient une valeur de 47,2 qui est le pourcentage de vote qu'il faudrait modifier dans l'un ou l'autre département pour aboutir à des profils similaires. Le coefficient de divergence est compris entre 0 (votes identiques) et 100 (aucun vote commun).
 :::
@@ -1412,22 +1430,22 @@ mapdon_dept$reg4 <- as.factor(cutree(regio, 4))
 mapdon_dept$reg10 <- as.factor(cutree(regio, 10))
 
 # En 2 classes
-mf_map(mapdon_dept, var="reg2",type="typo", leg_title = "Classes")
+mf_map(mapdon_dept, var="reg2", type="typo", leg_title = "Classes")
 mf_layout("2 régions", credits = "", arrow=FALSE)
 #---
 
 # En 3 classes
-mf_map(mapdon_dept, var="reg3",type="typo", leg_title = "Classes")
+mf_map(mapdon_dept, var="reg3", type="typo", leg_title = "Classes")
 mf_layout("3 régions", credits = "", arrow=FALSE)
 #---
 
 # En 4 classes
-mf_map(mapdon_dept, var="reg4",type="typo", leg_title = "Classes")
+mf_map(mapdon_dept, var="reg4", type="typo", leg_title = "Classes")
 mf_layout("4 régions", credits = "", arrow=FALSE)
 #---
 
 # En 10 classes
-mf_map(mapdon_dept, var="reg10",type="typo", leg_title = "Classes")
+mf_map(mapdon_dept, var="reg10", type="typo", leg_title = "Classes")
 mf_layout("10 régions", credits = "", arrow=FALSE)
 ```
 
@@ -1493,7 +1511,9 @@ for (i in 1:10) {
 mat <- as.data.frame(t(mat))
 
 # Renommage des colonnes
-colnames(mat) <- c("NE1", "NE2", "NE3", "NE4", "SO1", "SO2", "SO3","IDF1" ,"IDF2" ,"IDF3")
+colnames(mat) <- c("NE1", "NE2", "NE3", "NE4", 
+                   "SO1", "SO2", "SO3",
+                   "IDF1" ,"IDF2" ,"IDF3")
 
 # Ajout totaux
 mat$Profil <- as.numeric(tot)
@@ -1510,7 +1530,7 @@ kable(mat[1:13, ], digits = 2)
 
 
 
-::: {.callout-note collapse="true"}
+::: {.callout-note}
 ## Interprétation des profils 
 
 **La région Nord-Est (NE)** se caractérise par une surreprésentation générale des votes pour les listes de droite (Bellamy) ou d'extrême droite (Bardella, Maréchal) dans trois de ses composantes sous-régionales, auxquelles il faut ajouter une enclave.
@@ -1581,7 +1601,7 @@ La structure obtenue combine à la fois un archipel métropolitain (classe repr�
 
 ## Matrice de dissimilarité
 
-On charge les fichiers de circonscriptions et on construit la matrice de dissimilarité en utilisant la même procédure que pour les départements (cf. [partie 2.2](#choix-de-la-matrice-de-dissimilarité)).
+On charge les fichiers de circonscriptions et on construit la matrice de dissimilarité en utilisant la même procédure que pour les départements (voir [partie 2.2](#choix-de-la-matrice-de-dissimilarité)).
 
 ```{r data_circo}
 
@@ -1599,7 +1619,7 @@ colnames(mat_vote_circ) <- listes$tete_nom
 dissim <- dist.ldc(mat_vote_circ, method = "manhattan", silent = TRUE) / 2
 ```
 
-On prépare ensuite la la matrice de contiguïté des circonscriptions en suivant là encore la procédure utilisée pour les départements  (cf. [partie 2.3](#matrice-de-contiguïté)).
+On prépare ensuite la la matrice de contiguïté des circonscriptions en suivant là encore la procédure utilisée pour les départements  (voir [partie 2.3](#matrice-de-contiguïté)).
 
 ```{r carte_contig_circo}
 #| out-width: 100%
@@ -1791,7 +1811,7 @@ mat <- mat[order(-mat$Profil), ]
 kable(mat[1:13, ], digits = 2)
 ```
 
-::: {.callout-note collapse="true"}
+::: {.callout-note}
 ## Interprétation des profils
 -   **Les espaces métropolitains centraux (Metrop. 1)** votent beaucoup moins pour le Rassemblement National (Bardella) et les partis à implantation régionale (Lassalle, Deffontaines), privilégiant les partis traditionnels de gouvernement (Hayer, Glucksman, Bellamy) ainsi que les écologistes (Toussaint), LFI (Aubry) ou la liste d'extrême droite de Maréchal.
 -   **Les espaces métropolitains périphériques (Metrop. 2)** correspondent aux zones d'implantation privilégiée de La France Insoumise (Aubry), associée à une surreprésentation légère des votes communistes ou écologistes.
@@ -1881,22 +1901,22 @@ mapdon_circ$reg11 <- as.factor(cutree(regio, 11))
 cartogram_R$reg11 <- as.factor(cutree(regio, 11))
 
 # 1.a CAH - 5 classes
-mf_map(mapdon_circ, var="reg5",type="typo", leg_title = "Classes",lwd=0.4)
+mf_map(mapdon_circ, var="reg5", type="typo", leg_title = "Classes", lwd=0.4)
 mf_layout("5 régions", credits = "", arrow = FALSE)
 # --- 
 
 # 1.b CAH - 5 classes sur anamorphose
-mf_map(cartogram_R, var="reg5",type="typo", leg_title = "Classes", lwd=0.4)
+mf_map(cartogram_R, var="reg5", type="typo", leg_title = "Classes", lwd=0.4)
 mf_layout("5 régions - Anamorphose nb de vote", credits = "", arrow = FALSE)
 # --- 
 
 # 2.a CAH - 11 classes
-mf_map(mapdon_circ, var="reg11",type="typo", leg_title = "Classes", lwd=0.4)
+mf_map(mapdon_circ, var="reg11", type="typo", leg_title = "Classes", lwd=0.4)
 mf_layout("11 régions", credits = "", arrow = FALSE)
 # --- 
 
 # 2.b CAH - 11 classess sur anamorphose
-mf_map(cartogram_R, var="reg11",type="typo", leg_title = "Classes", lwd=0.4)
+mf_map(cartogram_R, var="reg11", type="typo", leg_title = "Classes", lwd=0.4)
 mf_layout("11 régions - Anamorphose nb de vote", credits = "", arrow = FALSE)
 
 ```
@@ -1917,12 +1937,24 @@ mapdon_circ$reg30 <- as.factor(cutree(regio, 30))
 cartogram_R$reg30 <- as.factor(cutree(regio, 30))
 
 # 1.a CAH - 30 classes
-mf_map(mapdon_circ, var="reg30",type="typo", leg_title = "Classes",lwd=0.4, pal=rainbow(30),leg_pos = NA)
+mf_map(mapdon_circ, 
+       var="reg30",
+       type="typo", 
+       leg_title = "Classes",
+       lwd=0.4, 
+       pal=rainbow(30),
+       leg_pos = NA)
 mf_layout("30 régions", credits = "", arrow = FALSE)
 # --- 
 
 # 1.b CAH - 30 classes sur anamorphose
-mf_map(cartogram_R, var="reg30",type="typo", leg_title = "Classes", lwd=0.4, pal=rainbow(30),leg_pos = NA)
+mf_map(cartogram_R, 
+       var="reg30",
+       type="typo", 
+       leg_title = "Classes", 
+       lwd=0.4, 
+       pal=rainbow(30),
+       leg_pos = NA)
 mf_layout("30 régions - Anamorphose nb de vote", credits = "", arrow = FALSE)
 ```
 
@@ -2056,7 +2088,7 @@ On charge le fichier des circonscriptions en ne conservant que les données de F
 # Chargement du fond de carte
 map <- st_read("data/raw/france-circonscriptions-legislatives-2012.json")
 
-# Chargement de la table de correspondance entre circonscriptions, départements et régions
+# Chargement de la table de correspondance entre échelons territoriaux
 meta <- readxl::read_xlsx("data/raw/circo_composition.xlsx", sheet= "table") 
 
 # Harmonisation des noms et codes de départements et régions
@@ -2177,10 +2209,16 @@ colnames(vot) <- gsub(x = names(vot), pattern = "Voix.", replacement = "vot")
 don_circ <- left_join(gen, vot)
 
 # Fichier de données agrégées par département
-don_dept <- don_circ |> group_by(dept, dept_nom, regi, regi_nom) |> summarise_at(2:45, sum) |> ungroup()
+don_dept <- don_circ |> 
+  group_by(dept, dept_nom, regi, regi_nom) |> 
+  summarise_at(2:45, sum) |> 
+  ungroup()
 
 # Fichier de données agrégées par région
-don_regi <- don_circ |> group_by(regi, regi_nom) |> summarise_at(4:47, sum) |> ungroup() 
+don_regi <- don_circ |> 
+  group_by(regi, regi_nom) |> 
+  summarise_at(4:47, sum) |> 
+  ungroup() 
 
 # Modification du tableau de métadonnées des listes
 liste <- liste |> 
